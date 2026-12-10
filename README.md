@@ -199,7 +199,7 @@ produces, and where the proof cross-checks it.
   grid is built to cover the paths; it does not measure the real distribution of requests.
 - **149 referenced clauses of standards** (designation, edition, section), and the laboratory conventions
   that close their choices.
-- **1,558 automated tests**.
+- **1,566 automated tests**.
 
 ## Sample output
 

@@ -206,7 +206,7 @@ qu'elle produit, et où la preuve la recoupe.
   est construite pour couvrir les chemins ; elle ne mesure pas la répartition réelle des demandes.
 - **149 passages de normes référencés** (désignation, édition, article), et les conventions du laboratoire
   qui en referment les choix.
-- **1 558 tests automatisés**.
+- **1 566 tests automatisés**.
 
 ## Exemple de sortie
 
