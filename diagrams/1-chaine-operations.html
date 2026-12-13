@@ -6190,6 +6190,62 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     CELL.addEventListener("change", ajuster);
   })();
 </script>
+<style data-lims-retouche="retour">
+  /* RETOUR AU PROJET (Sébastien, 2026-12-13 : « un bouton de retour sur la page du projet LIMS de mon portfolio,
+     comme pour l'application », rond, en haut à gauche de l'écran, sur les quatre schémas). Le bouton n'existe que
+     sur le portfolio : le script le crée seulement si la page est servie sous /projets/lims/ (chemin du site, sans
+     son domaine, interdit dans la vitrine publique) et hors d'un cadre (D286 (3)). Ailleurs (vitrine GitHub, fichier
+     local), la page reste celle d'avant, au pixel. Rond, 40 px, à 12 px des bords ; la page s'écarte pour lui :
+     bureau, contenu des schémas décalé à droite, titre de la constellation après lui ; cellulaire, les coins du haut
+     sont déjà libres et le bouton défile avec la page des schémas. */
+  .lims-retour { position: fixed; top: 12px; left: 12px; z-index: 60; display: grid; place-items: center;
+    width: 40px; height: 40px; padding: 0; border-radius: 50%; text-decoration: none; cursor: pointer;
+    transition: border-color .2s, background-color .2s; }
+  .lims-retour svg { display: block; width: 18px; height: 18px; }
+  /* Schémas d'Archify : jetons de sa barre d'outils (clair et sombre), bordure à la couleur des flèches d'emphase. */
+  html[data-preset] .lims-retour { color: var(--text); background: var(--toolbar-bg); border: 1px solid var(--toolbar-border);
+    backdrop-filter: blur(8px); }
+  html[data-preset] .lims-retour:hover { border-color: var(--arrow-emphasis); }
+  html[data-preset].lims-retour-on body { padding-left: 64px !important; }
+  /* Constellation : gabarit de ses boutons (fond, bordure, vert d'eau au survol). */
+  html:not([data-preset]) .lims-retour { color: var(--ink); background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+  html:not([data-preset]) .lims-retour:hover { background: rgba(255,255,255,.12); border-color: var(--F); }
+  html:not([data-preset]).lims-retour-on #titre { left: 64px; }
+  @media (pointer: coarse) and (max-width: 760px), (pointer: coarse) and (max-height: 500px) {
+    html[data-preset] .lims-retour { position: absolute; top: 10px; left: 10px; }
+    html[data-preset].lims-retour-on body { padding-left: 12px !important; }
+    html:not([data-preset]) .lims-retour { top: 10px; left: 10px; }
+    html:not([data-preset]).lims-retour-on #titre { left: 50%; }
+  }
+</style>
+<script data-lims-retouche="retour">
+  /* Retour propre, comme l'application (D287) : la page du projet ouvre les schémas dans un nouvel onglet ; venu
+     d'elle, onglet neuf (historique d'une seule page), le bouton ferme l'onglet, et la page du projet réapparaît telle
+     qu'on l'a laissée. Si le navigateur refuse de fermer, ou si l'on vient d'ailleurs, il suit son lien. */
+  (() => {
+    const BASE = "/projets/lims/";
+    if (!location.pathname.startsWith(BASE) || window.top !== window.self) return;
+    const libelle = location.pathname.startsWith(BASE + "en/") ? "Back to the LIMS project" : "Retour au projet LIMS";
+    const poser = () => {
+      const a = document.createElement("a");
+      a.className = "lims-retour"; a.href = BASE; a.title = libelle; a.setAttribute("aria-label", libelle);
+      a.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4.5M9 5l-5 5 5 5" fill="none" ' +
+        'stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      a.addEventListener("click", (e) => {
+        let venuDuSite = false;
+        try { venuDuSite = new URL(document.referrer).origin === location.origin; } catch (_) {}
+        if (!venuDuSite) return;
+        e.preventDefault();
+        if (history.length > 1) { history.back(); return; }
+        window.close();
+        setTimeout(() => { location.href = BASE; }, 300);       // fermeture refusée : on suit le lien
+      });
+      document.body.prepend(a);
+      document.documentElement.classList.add("lims-retour-on");
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poser); else poser();
+  })();
+</script>
 </head>
 <body>
   <!-- Toolbar: theme, live visual style, trace motion, presentation stage, and export.
