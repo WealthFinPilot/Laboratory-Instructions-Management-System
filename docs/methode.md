@@ -39,8 +39,8 @@ Chaque famille de règles suit le même parcours, devenu une procédure réutili
 - **Journal des décisions.** Chaque arbitrage est daté, numéroté et porte la phrase de l'expert qui l'a tranché. Une
   consigne nouvelle qui contredit une décision passée ne s'applique pas en silence : le conflit est montré, avec les
   cas touchés.
-- **Contrôles indépendants.** Le contrôle du référentiel a sa propre copie du schéma ; la preuve d'équivalence compare
-  deux chemins de calcul distincts sur toute la grille.
+- **Deux calculs, un seul résultat.** La preuve d'équivalence compare deux chemins de calcul distincts sur toute la
+  grille, et doit signaler les erreurs qu'on y plante exprès.
 
 ## Des garde-fous outillés
 

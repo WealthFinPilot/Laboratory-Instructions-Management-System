@@ -1044,8 +1044,8 @@ opened. The complete license is preserved in
           <text x="100" y="279" class="t-muted" font-size="7" text-anchor="middle">arbres et passages</text>
         </g>
 
-        <g id="node-table" data-node-id="table" data-node-label="Table de décision" tabindex="0" role="button" aria-label="Focus Table de décision, 6 670 règles, 02 / Compilation" aria-pressed="false" data-node-kind="database" data-node-sublabel="6 670 règles" data-node-context="02 / Compilation">
-          <title>Table de décision · 6 670 règles · 02 / Compilation</title>
+        <g id="node-table" data-node-id="table" data-node-label="Table de décision" tabindex="0" role="button" aria-label="Focus Table de décision, 17 120 règles, 02 / Compilation" aria-pressed="false" data-node-kind="database" data-node-sublabel="17 120 règles" data-node-context="02 / Compilation">
+          <title>Table de décision · 17 120 règles · 02 / Compilation</title>
           <rect x="259" y="242" width="112" height="58" rx="6" class="c-mask"/>
           <rect x="259" y="242" width="112" height="58" rx="6" class="c-database" data-animate="node" style="--step: 1; --flow-node-name: archify-relay-node-2;" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(265 248) scale(0.6875)">
@@ -1053,7 +1053,7 @@ opened. The complete license is preserved in
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
           <text data-node-label="" x="315" y="273" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Table de décision</text>
-          <text x="315" y="286.4" class="t-muted" font-size="7" text-anchor="middle">6 670 règles</text>
+          <text x="315" y="286.4" class="t-muted" font-size="7" text-anchor="middle">17 120 règles</text>
         </g>
 
         <g id="node-filtre" data-node-id="filtre" data-node-label="Filtre SQL" tabindex="0" role="button" aria-label="Focus Filtre SQL, déterministe, 03 / Décision" aria-pressed="false" data-node-kind="backend" data-node-sublabel="déterministe" data-node-context="03 / Décision" data-emphasis="">

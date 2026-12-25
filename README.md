@@ -5,7 +5,7 @@ specimen sampling and machining instructions, each one backed by the clause of t
 
 > Personal project by Sébastien Oger, quality management system manager, born from his experience in an accredited
 > testing laboratory. This repository tells the story of the project: the problem, the approach, the structure and
-> the application. The code and the content of the rule tables remain private.
+> the application. The code and the rules workbook remain private.
 >
 > The diagrams come in an interactive version: each **▶** link opens the page in your browser.
 >
@@ -26,8 +26,8 @@ laboratory.
 | **1. The coupon** | **2. The specimen** | **3. The sampling** |
 
 1. **The coupon**: the sample the customer sends, cut from their product.
-2. **The specimen**: the part machined out of the coupon, then pulled until it breaks (the **tensile test**). Its
-   shape and dimensions are set by a standard.
+2. **The specimen**: the part machined out of the coupon, then pulled until it breaks (the **tensile test**) or
+   struck by a pendulum (the **impact test**). Its shape and dimensions are set by a standard.
 3. **The sampling**: the place in the coupon where the specimen is cut. This is not the operator's choice: the
    standards dictate it.
 
@@ -63,7 +63,7 @@ Yet every coupon sets off a cascade of small decisions. Which product, which pro
 which edition? Which specimen shape, what size, given the thickness? At what depth, how far from the edges, in which
 direction? Must a torch-cut edge be removed? Can the laboratory's machine hold this specimen? Did the customer ask for
 something else, and are they entitled to? Put end to end, these decisions draw thousands of scenarios: the engine
-counts 6,670 of them. And coupons arrive by the dozen every day.
+counts 17,120 of them. And coupons arrive by the dozen every day.
 
 There is room for error, even for an expert. And an **accredited** laboratory, audited on its ability to apply the
 standards to the letter, has no right to error: its report carries its signature, and the customer relies on it to
@@ -94,7 +94,8 @@ information trickles in.
 
 
 The application runs in the browser, on the receiving desk tablet, in English or French. The screenshots follow a
-fictitious mandate, that is, a customer order: three coupons (a plate, a tube, an H-beam) and four tensile tests.
+fictitious mandate, that is, a customer order: three coupons (a plate, a tube, an H-beam) and four tensile tests. They
+predate the impact test, which the engine now covers.
 
 ![Receiving: the shape of each coupon and the rebuilt shipment](images/captures/1-receiving.jpeg)
 
@@ -157,7 +158,8 @@ selected specimen, or to the outcome that stops it. The animation follows one re
 
 ![Constellation of decision paths: one request followed question after question](images/schemas/en/2-constellation.gif)
 
-The constellation stays an image: its interactive version carries the detail of every rule, which remains private.
+**▶ [Open the interactive constellation](https://wealthfinpilot.github.io/Laboratory-Instructions-Management-System/diagrams/en/2-constellation.html)**: filter by test, turn the sphere,
+select a point to read its path.
 
 ## How I know it is right
 
@@ -183,23 +185,26 @@ produces, and where the proof cross-checks it.
   from the decision table: outcome, specimen, directions, sources. No randomness: same request, same answer.
 - **An equivalence proof.** On every case of the grid, the filter returns the same outcome, the same path, the same
   directions and the same sources as a direct walk of the tree, computed another way; and no rule overlaps another.
-- **An independent check.** The consistency of the reference workbook is verified by a check that holds its own copy
-  of the schema: a check that shares the logic it checks certifies it instead of testing it.
+- **A check that is itself tested.** Errors are planted on purpose (a duplicated rule, a changed outcome) and the proof
+  must report them: a check that misses a known error proves nothing.
 
 ## In numbers
 
-- **11 rule families** for the tensile test: plates, shapes and bars covered by ASTM A6/A6M-24a; ASTM
-  A370-24 alone, and its tubes; ASTM E8/E8M-25 (metals other than steel and stainless), and its tubes; CSA
-  G40.20/G40.21-13 for plates, shapes, bars and hollow structural sections.
-- **40 input variables**, each qualified per family: mandatory, optional with a default value, or derived
+- **16 rule families**, 11 for the tensile test and 5 for the impact test:
+  - tensile: plates, shapes and bars covered by ASTM A6/A6M-24a; ASTM A370-24 alone, and its tubes; ASTM E8/E8M-25
+    (metals other than steel and stainless), and its tubes; CSA G40.20/G40.21-13 for plates, shapes, bars and hollow
+    structural sections;
+  - impact (Charpy V-notch): ASTM A370-24 with E23-25, and its tubes; CSA G40.20/G40.21-13, and its round hollow
+    sections; ASTM A6 products through ASTM A673/A673M-17.
+- **45 input variables**, each qualified per family: mandatory, optional with a default value, or derived
   by the rules; and by source: the customer, the laboratory's measurement or its observation at receiving.
-- **6,670 compiled rules** from the trees: as many decision paths.
-- **868 test cases**, validated by the expert before any run: 591 complete instructions,
-  121 missing information, 112 out of branch, 44 expert judgments. This
+- **17,120 compiled rules** from the trees: as many decision paths.
+- **1,812 test cases**, validated by the expert before any run: 1,179 complete instructions,
+  188 missing information, 352 out of branch, 93 expert judgments. This
   grid is built to cover the paths; it does not measure the real distribution of requests.
-- **149 referenced clauses of standards** (designation, edition, section), and the laboratory conventions
+- **185 referenced clauses of standards** (designation, edition, section), and the laboratory conventions
   that close their choices.
-- **1,585 automated tests**.
+- **57 automated tests** of the server and of the screen translation; the rules are proven on the grid.
 
 ## Sample output
 
@@ -219,16 +224,16 @@ model: a deterministic SQL filter whose behaviour can be proven. The method in d
 
 - **The code.** The engine, the filter, the checks and the application remain private. This repository shows their
   structure, approach and output.
-- **The content of the tables.** Only their names and their number are cited; the rules, thresholds and cases remain
-  private.
+- **The rules workbook.** The names of its tables and the decision paths of the constellation are shown; the workbook
+  itself, its clauses, its justifications and its test cases remain private.
 - **The text of the standards.** ASTM and CSA standards are licensed: the project cites the designation, edition and
   section of each clause; it reproduces no text and no legible figure.
 - **No customer data.** The mandate and the cases are fictitious or built to cover the paths.
 
 ## Limits
 
-- Tensile test only; the other tests (impact, hardness, bend, chemical analysis) are planned on the screen, not yet in
-  the rules.
+- Tensile and impact tests only; the other tests (hardness, bend, chemical analysis) are planned on the screen, not yet
+  in the rules.
 - Rebuilding the mandate is guided entry, not automatic reading of the customer's request.
 - Whatever the rules cannot decide goes to expert judgment: by design.
 

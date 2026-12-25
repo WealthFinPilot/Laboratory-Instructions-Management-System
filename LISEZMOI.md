@@ -5,7 +5,7 @@ client en instructions de prélèvement et d'usinage, chacune justifiée par l'a
 
 > Projet personnel de Sébastien Oger, gestionnaire de système de management de la qualité, né de son expérience en
 > laboratoire d'essais accrédité. Ce dépôt raconte le projet : le problème, la démarche, la structure et
-> l'application. Le code et le contenu des tables de règles restent privés.
+> l'application. Le code et le classeur des règles restent privés.
 >
 > Les schémas existent en version interactive : chaque lien **▶** ouvre la page dans votre navigateur.
 >
@@ -26,8 +26,8 @@ laboratoire d'**essais destructifs**.
 | **1. Le coupon** | **2. L'éprouvette** | **3. Le prélèvement** |
 
 1. **Le coupon** : l'échantillon que le client envoie, découpé dans son produit.
-2. **L'éprouvette** : la pièce usinée dans le coupon, puis tirée jusqu'à la rupture (l'**essai de traction**). Sa
-   forme et ses cotes sont fixées par une norme.
+2. **L'éprouvette** : la pièce usinée dans le coupon, puis tirée jusqu'à la rupture (l'**essai de traction**)
+   ou frappée par un pendule (l'**essai d'impact**). Sa forme et ses cotes sont fixées par une norme.
 3. **Le prélèvement** : l'endroit du coupon où l'éprouvette est taillée. Ce n'est pas un choix de l'opérateur : les
    normes le dictent.
 
@@ -64,7 +64,7 @@ Or chaque coupon déclenche une cascade de petites décisions. Quel produit, que
 d'essai, quelle édition ? Quelle forme d'éprouvette, de quelle taille, selon l'épaisseur ? À quelle profondeur, à
 quelle distance des bords, dans quel sens ? Faut-il retirer un bord coupé à la torche ? La machine du laboratoire
 peut-elle tenir cette éprouvette ? Le client a-t-il imposé autre chose, et en a-t-il le droit ? Mises bout à bout,
-ces décisions dessinent des milliers de scénarios : le moteur en recense 6 670. Et des coupons, il en arrive des
+ces décisions dessinent des milliers de scénarios : le moteur en recense 17 120. Et des coupons, il en arrive des
 dizaines par jour.
 
 Il y a de quoi se tromper, même pour un expert. Et un laboratoire **accrédité**, audité sur sa capacité à appliquer
@@ -96,7 +96,7 @@ traduction métier, l'information arrive au compte-gouttes.
 
 L'application tourne dans le navigateur, sur la tablette du poste de réception, en français ou en anglais. Les
 captures suivent un mandat fictif, c'est-à-dire une commande de client : trois coupons (une plaque, un tube, une
-poutre en H) et quatre essais de traction.
+poutre en H) et quatre essais de traction. Elles datent d'avant l'essai d'impact, que le moteur couvre désormais.
 
 ![Réception : la forme de chaque coupon et le colis reconstitué](images/captures/1-receiving.jpeg)
 
@@ -160,7 +160,8 @@ jusqu'à l'éprouvette retenue, ou jusqu'à l'issue qui l'arrête. L'animation s
 
 ![Constellation des chemins de décision : une demande suivie question après question](images/schemas/2-constellation.gif)
 
-La constellation reste une image : sa version interactive embarque le détail de chaque règle, qui reste privé.
+**▶ [Ouvrir la constellation interactive](https://wealthfinpilot.github.io/Laboratory-Instructions-Management-System/diagrams/2-constellation.html)** : filtrez par essai, tournez la
+sphère, sélectionnez un point pour lire son chemin.
 
 ## Comment je sais qu'il a raison
 
@@ -190,23 +191,26 @@ qu'elle produit, et où la preuve la recoupe.
 - **Une preuve d'équivalence.** Sur chaque cas de la grille, le filtre rend la même issue, le même chemin, les mêmes
   consignes et les mêmes sources qu'un parcours direct de l'arbre, calculé par un autre chemin ; et aucune règle n'en
   chevauche une autre.
-- **Un contrôle indépendant.** La cohérence du référentiel est vérifiée par un contrôle qui a sa propre copie du
-  schéma : un contrôle qui partage la logique contrôlée la certifie au lieu de la tester.
+- **Un contrôle lui-même mis à l'épreuve.** Des erreurs sont plantées exprès (une règle en double, une issue changée) et
+  la preuve doit les signaler : un contrôle qui laisse passer une erreur connue ne prouve rien.
 
 ## En chiffres
 
-- **11 familles de règles** pour l'essai de traction : plaques, profilés et barres couverts par ASTM
-  A6/A6M-24a ; ASTM A370-24 seule, et ses tubes ; ASTM E8/E8M-25 (métaux autres que l'acier et l'inox), et ses tubes ;
-  CSA G40.20/G40.21-13 pour les plaques, les profilés, les barres et les profilés creux.
-- **40 variables d'entrée**, chacune qualifiée par famille : obligatoire, facultative avec une valeur par
+- **16 familles de règles**, 11 pour l'essai de traction et 5 pour l'essai d'impact :
+  - traction : plaques, profilés et barres couverts par ASTM A6/A6M-24a ; ASTM A370-24 seule, et ses tubes ; ASTM
+    E8/E8M-25 (métaux autres que l'acier et l'inox), et ses tubes ; CSA G40.20/G40.21-13 pour les plaques, les
+    profilés, les barres et les profilés creux ;
+  - impact (Charpy, entaille en V) : ASTM A370-24 avec E23-25, et ses tubes ; CSA G40.20/G40.21-13, et ses profilés
+    creux ronds ; produits ASTM A6 par ASTM A673/A673M-17.
+- **45 variables d'entrée**, chacune qualifiée par famille : obligatoire, facultative avec une valeur par
   défaut, ou déduite par les règles ; et par source : le client, la mesure ou le constat du laboratoire à la réception.
-- **6 670 règles compilées** depuis les arbres : autant de chemins de décision.
-- **868 cas de test**, validés par l'expert avant toute exécution : 591 instructions complètes,
-  121 informations manquantes, 112 hors branche, 44 arbitrages expert. Cette grille
+- **17 120 règles compilées** depuis les arbres : autant de chemins de décision.
+- **1 812 cas de test**, validés par l'expert avant toute exécution : 1 179 instructions complètes,
+  188 informations manquantes, 352 hors branche, 93 arbitrages expert. Cette grille
   est construite pour couvrir les chemins ; elle ne mesure pas la répartition réelle des demandes.
-- **149 passages de normes référencés** (désignation, édition, article), et les conventions du laboratoire
+- **185 passages de normes référencés** (désignation, édition, article), et les conventions du laboratoire
   qui en referment les choix.
-- **1 585 tests automatisés**.
+- **57 tests automatisés** du serveur et de la traduction de l'écran ; les règles, elles, se prouvent sur la grille.
 
 ## Exemple de sortie
 
@@ -226,16 +230,16 @@ modèle de langage : un filtre SQL déterministe, dont on peut prouver le compor
 
 - **Le code.** Le moteur, le filtre, les contrôles et l'application restent privés. Ce dépôt en montre la structure,
   la démarche et le résultat.
-- **Le contenu des tables.** Seuls leurs noms et leur nombre sont cités ; les règles, les seuils et les cas restent
-  privés.
+- **Le classeur des règles.** Les noms de ses tables et les chemins de décision de la constellation sont montrés ; le
+  classeur lui-même, ses passages, ses justifications et ses cas de test restent privés.
 - **Le texte des normes.** Les normes ASTM et CSA sont sous licence : le projet cite la désignation, l'édition et
   l'article de chaque passage ; il ne reproduit ni texte ni figure lisible.
 - **Aucune donnée client.** Le mandat et les cas sont fictifs ou construits pour couvrir les chemins.
 
 ## Limites
 
-- Essai de traction seulement ; les autres essais (résilience, dureté, pliage, analyse chimique) sont prévus par
-  l'écran, pas encore par les règles.
+- Traction et impact seulement ; les autres essais (dureté, pliage, analyse chimique) sont prévus par l'écran, pas
+  encore par les règles.
 - La reconstruction du mandat est une saisie guidée, pas une lecture automatique de la demande du client.
 - Tout ce que la règle ne peut pas trancher sort en arbitrage expert : c'est voulu.
 

@@ -6206,6 +6206,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     html:not([data-preset]) .lims-retour { top: 10px; left: 10px; }
     html:not([data-preset]).lims-retour-on #titre { left: 50%; }
   }
+  /* AU TOUCHER, AUCUN CARRÉ DE COULEUR (Sébastien, 2026-12-15 : « les carrés de couleur qui apparaissent au toucher
+     des éléments interactifs »). Chrome Android pose un carré bleu translucide (-webkit-tap-highlight-color, défaut
+     rgba(51, 181, 229, .4)) sur tout élément touché : nœuds, boutons de scénario, cartes, bouton de retour. Les
+     pages du portfolio l'éteignent à la racine (section 58 de sa feuille) ; ces pages-ci ne la chargent pas. La
+     propriété s'hérite : éteinte sur <html>, elle l'est pour tout élément, y compris ceux que les scripts créent.
+     Le toucher reste signalé par l'état de chaque élément. Sans effet au repos ni au bureau : vitrine et fichier
+     local restent au pixel. */
+  html { -webkit-tap-highlight-color: transparent; }
 </style>
 <script data-lims-retouche="retour">
   /* Retour propre, comme l'application (D287) : la page du projet ouvre les schémas dans un nouvel onglet ; venu

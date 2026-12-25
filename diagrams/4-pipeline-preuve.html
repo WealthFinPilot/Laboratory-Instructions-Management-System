@@ -6206,6 +6206,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     html:not([data-preset]) .lims-retour { top: 10px; left: 10px; }
     html:not([data-preset]).lims-retour-on #titre { left: 50%; }
   }
+  /* AU TOUCHER, AUCUN CARRÉ DE COULEUR (Sébastien, 2026-12-15 : « les carrés de couleur qui apparaissent au toucher
+     des éléments interactifs »). Chrome Android pose un carré bleu translucide (-webkit-tap-highlight-color, défaut
+     rgba(51, 181, 229, .4)) sur tout élément touché : nœuds, boutons de scénario, cartes, bouton de retour. Les
+     pages du portfolio l'éteignent à la racine (section 58 de sa feuille) ; ces pages-ci ne la chargent pas. La
+     propriété s'hérite : éteinte sur <html>, elle l'est pour tout élément, y compris ceux que les scripts créent.
+     Le toucher reste signalé par l'état de chaque élément. Sans effet au repos ni au bureau : vitrine et fichier
+     local restent au pixel. */
+  html { -webkit-tap-highlight-color: transparent; }
 </style>
 <script data-lims-retouche="retour">
   /* Retour propre, comme l'application (D287) : la page du projet ouvre les schémas dans un nouvel onglet ; venu
@@ -6441,8 +6449,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <text data-detail="context" x="100" y="279" class="t-muted" font-size="7" text-anchor="middle">arbres et passages</text>
         </g>
 
-        <g id="node-table" data-node-id="table" data-node-label="Table de décision" tabindex="0" role="button" aria-label="Focus Table de décision, 6 670 règles, 02 / Compilation" aria-pressed="false" data-node-kind="database" data-node-sublabel="6 670 règles" data-node-context="02 / Compilation">
-          <title>Table de décision · 6 670 règles · 02 / Compilation</title>
+        <g id="node-table" data-node-id="table" data-node-label="Table de décision" tabindex="0" role="button" aria-label="Focus Table de décision, 17 120 règles, 02 / Compilation" aria-pressed="false" data-node-kind="database" data-node-sublabel="17 120 règles" data-node-context="02 / Compilation">
+          <title>Table de décision · 17 120 règles · 02 / Compilation</title>
           <rect x="259" y="242" width="112" height="58" rx="6" class="c-mask"/>
           <rect x="259" y="242" width="112" height="58" rx="6" class="c-database" data-animate="node" style="--step:1" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(265 248) scale(0.6875)">
@@ -6450,7 +6458,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="315" y="273" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">Table de décision</text>
-          <text data-detail="context" x="315" y="286.4" class="t-muted" font-size="7" text-anchor="middle">6 670 règles</text>
+          <text data-detail="context" x="315" y="286.4" class="t-muted" font-size="7" text-anchor="middle">17 120 règles</text>
         </g>
 
         <g id="node-filtre" data-node-id="filtre" data-node-label="Filtre SQL" tabindex="0" role="button" aria-label="Focus Filtre SQL, déterministe, 03 / Décision" aria-pressed="false" data-node-kind="backend" data-node-sublabel="déterministe" data-node-context="03 / Décision" data-emphasis="">
