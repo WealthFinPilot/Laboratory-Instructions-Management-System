@@ -34,6 +34,14 @@ réponses :
 - **hors périmètre** : les règles ne couvrent pas ce cas ;
 - **arbitrage expert** : la norme laisse un choix à une personne qualifiée.
 
+Chaque point lumineux ci-dessous est un chemin de décision complet. L'animation suit une seule demande, question après
+question, jusqu'à ce qu'il ne reste qu'un chemin.
+
+[![La constellation des chemins de décision : une demande suivie question après question](images/schemas/2-constellation.gif)](https://wealthfinpilot.github.io/Laboratory-Instructions-Management-System/diagrams/2-constellation.html)
+
+**▶ [Ouvrir la constellation interactive](https://wealthfinpilot.github.io/Laboratory-Instructions-Management-System/diagrams/2-constellation.html)** : jouez un scénario, tournez la sphère,
+sélectionnez un point pour lire son chemin.
+
 L'atelier reçoit un rapport PDF : [voir un exemple, en anglais](exemples/Report-temoin-En.pdf). Le
 [récit complet](docs/recit.md) et les [écrans, un par un](docs/ecrans.md) ont leur page.
 
@@ -49,8 +57,6 @@ Claude Code, un agent de programmation, a cherché dans les normes, extrait les 
 de langage.
 
 ## Comment c'est construit
-
-![Du classeur des règles au rapport pour l'atelier, et la preuve qui court en parallèle](images/schemas/4-pipeline-preuve.gif)
 
 Les règles vivent dans un classeur Excel, seul endroit où on les modifie. Un programme Python met les arbres de décision à
 plat dans une table, une ligne par chemin. Une requête SQL trouve ensuite la ligne qui correspond à la demande : même

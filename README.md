@@ -33,6 +33,14 @@ one of four answers:
 - **out of scope**: the rules do not cover this case;
 - **expert judgment**: the standard leaves a choice to a qualified person.
 
+Each point of light below is one complete decision path. The animation follows a single request, question after question,
+until one path remains.
+
+[![The constellation of decision paths: one request followed question after question](images/schemas/en/2-constellation.gif)](https://wealthfinpilot.github.io/Laboratory-Instructions-Management-System/diagrams/en/2-constellation.html)
+
+**▶ [Open the interactive constellation](https://wealthfinpilot.github.io/Laboratory-Instructions-Management-System/diagrams/en/2-constellation.html)**: play a scenario, turn the sphere,
+select a point to read its path.
+
 The workshop receives a PDF report: [see an example](exemples/Report-temoin-En.pdf). The
 [full story](docs/story.md) and the [screens, one by one](docs/screens.md) have their own pages.
 
@@ -47,8 +55,6 @@ Claude Code, a coding agent, searched the standards, extracted the clauses and w
 [How we worked](docs/method.md). It does not take part in the answers: the application runs without a language model.
 
 ## How it is built
-
-![From the rules workbook to the workshop report, with the proof running alongside](images/schemas/en/4-pipeline-preuve.gif)
 
 The rules live in an Excel workbook, the only place where they are edited. A Python program flattens the decision trees
 into a table, one row per path. An SQL query then finds the row that matches the request: same request, same answer.
