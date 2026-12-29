@@ -2,10 +2,11 @@
 
 A rules engine that turns a customer's testing request into cutting and machining instructions, each backed by its standard.
 
+Find this project on my portfolio: **[Laboratory Instructions Management System](https://sebastienoger.ca/projets/lims/)**
+
 ![The instruction screen: the specimen in 3D inside a steel tube, its dimensions, the steps and their sources](images/captures/4-instructions.jpeg)
 
 **[Try the application](https://lab-operation-app.sebastienoger.ca/?langue=en)** ·
-**[Project page](https://sebastienoger.ca/projets/lims/)** ·
 **[Explore the decision paths](https://wealthfinpilot.github.io/Laboratory-Instructions-Management-System/diagrams/en/2-constellation.html)** · [Version française](LISEZMOI.md)
 
 **17,120 decision paths** · **1,812 test cases** · **16 rule families**
@@ -80,6 +81,6 @@ The [interactive diagram](https://wealthfinpilot.github.io/Laboratory-Instructio
 
 ## Contact
 
-[WealthFinPilot on GitHub](https://github.com/WealthFinPilot)
+[Sébastien Oger on LinkedIn](https://www.linkedin.com/in/s%C3%A9bastien-oger-49009382)
 
 Text and images: [CC BY 4.0](LICENSE). The standards cited belong to their publishers, ASTM International and CSA Group.

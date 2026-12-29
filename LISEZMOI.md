@@ -2,10 +2,11 @@
 
 Un moteur de règles qui transforme la demande d'un client en instructions de découpe et d'usinage, chacune appuyée sur sa norme.
 
+Retrouver le projet sur mon portfolio : **[Laboratory Instructions Management System](https://sebastienoger.ca/projets/lims/)**
+
 ![L'écran des instructions : l'éprouvette en 3D dans un tube d'acier, ses cotes, les étapes et leurs sources](images/captures/4-instructions.jpeg)
 
 **[Essayer l'application](https://lab-operation-app.sebastienoger.ca/?langue=fr)** ·
-**[Page du projet](https://sebastienoger.ca/projets/lims/)** ·
 **[Explorer les chemins de décision](https://wealthfinpilot.github.io/Laboratory-Instructions-Management-System/diagrams/2-constellation.html)** · [English version](README.md)
 
 **17 120 chemins de décision** · **1 812 cas de test** · **16 familles de règles**
@@ -83,6 +84,6 @@ Le [schéma interactif](https://wealthfinpilot.github.io/Laboratory-Instructions
 
 ## Contact
 
-[WealthFinPilot sur GitHub](https://github.com/WealthFinPilot)
+[Sébastien Oger sur LinkedIn](https://www.linkedin.com/in/s%C3%A9bastien-oger-49009382)
 
 Textes et images : [CC BY 4.0](LICENSE). Les normes citées appartiennent à leurs éditeurs, ASTM International et CSA Group.
