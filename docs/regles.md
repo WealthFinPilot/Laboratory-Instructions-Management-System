@@ -78,7 +78,8 @@ qu'elle produit, et où la preuve la recoupe.
     creux ronds ; produits ASTM A6 par ASTM A673/A673M-17.
 - **45 variables d'entrée**, chacune qualifiée par famille : obligatoire, facultative avec une valeur par
   défaut, ou déduite par les règles ; et par source : le client, la mesure ou le constat du laboratoire à la réception.
-- **17 120 règles compilées** depuis les arbres : autant de chemins de décision.
+- **17 120 règles compilées** depuis les arbres : autant de chemins de décision. 10 478 chemins sur 17 120, soit
+  environ 61 %, disent quand s'arrêter, et pourquoi : hors périmètre, information manquante ou arbitrage expert.
 - **1 812 cas de test**, que j'ai validés avant que le moteur y passe : 1 179 instructions complètes,
   188 informations manquantes, 352 hors branche, 93 arbitrages expert. Cette grille
   est construite pour couvrir les chemins ; elle ne mesure pas la répartition réelle des demandes.

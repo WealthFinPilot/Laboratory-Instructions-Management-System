@@ -29,10 +29,16 @@ A specimen cut in the wrong place cannot be undone: the material is gone, a new 
 At the receiving desk, the operator describes the piece and the tests requested. The engine reads the rules and returns
 one of four answers:
 
-- **complete instruction**: what to cut, where, how, and which clause requires it;
-- **missing information**: what is missing, and who can provide it;
-- **out of scope**: the rules do not cover this case;
-- **expert judgment**: the standard leaves a choice to a qualified person.
+| Answer | What it says | Decision paths |
+|---|---|---:|
+| **Complete instruction** | what to cut, where, how, and which clause requires it | 6,642 |
+| **Out of scope** | the rules do not cover this case | 5,102 |
+| **Missing information** | what is missing, and who can provide it | 5,038 |
+| **Expert judgment** | the standard leaves a choice to a qualified person | 338 |
+| **Total** | | **17,120** |
+
+**10,478 paths out of 17,120, about 61%, say when to stop, and why.** The engine also recognizes what it
+must not answer.
 
 Each point of light below is one complete decision path. The animation follows a single request, question after question,
 until one path remains.

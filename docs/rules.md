@@ -73,7 +73,8 @@ produces, and where the proof cross-checks it.
     sections; ASTM A6 products through ASTM A673/A673M-17.
 - **45 input variables**, each qualified per family: mandatory, optional with a default value, or derived
   by the rules; and by source: the customer, the laboratory's measurement or its observation at receiving.
-- **17,120 compiled rules** from the trees: as many decision paths.
+- **17,120 compiled rules** from the trees: as many decision paths. 10,478 paths out of 17,120, about 61%, say
+  when to stop, and why: out of scope, missing information or expert judgment.
 - **1,812 test cases**, which I validated before the engine first ran on them: 1,179 complete instructions,
   188 missing information, 352 out of branch, 93 expert judgments. This
   grid is built to cover the paths; it does not measure the real distribution of requests.

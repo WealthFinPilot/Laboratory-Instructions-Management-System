@@ -30,10 +30,16 @@ livraison attend.
 À la réception, l'opérateur décrit la pièce et les essais demandés. Le moteur lit les règles et rend l'une de quatre
 réponses :
 
-- **instruction complète** : quoi couper, où, comment, et quel article l'exige ;
-- **information manquante** : ce qui manque, et qui peut le fournir ;
-- **hors périmètre** : les règles ne couvrent pas ce cas ;
-- **arbitrage expert** : la norme laisse un choix à une personne qualifiée.
+| Réponse | Ce qu'elle dit | Chemins de décision |
+|---|---|---:|
+| **Instruction complète** | quoi couper, où, comment, et quel article l'exige | 6 642 |
+| **Hors périmètre** | les règles ne couvrent pas ce cas | 5 102 |
+| **Information manquante** | ce qui manque, et qui peut le fournir | 5 038 |
+| **Arbitrage expert** | la norme laisse un choix à une personne qualifiée | 338 |
+| **Total** | | **17 120** |
+
+**10 478 chemins sur 17 120, soit environ 61 %, disent quand s'arrêter, et pourquoi.** Le moteur sait aussi reconnaître
+ce à quoi il ne doit pas répondre.
 
 Chaque point lumineux ci-dessous est un chemin de décision complet. L'animation suit une seule demande, question après
 question, jusqu'à ce qu'il ne reste qu'un chemin.
