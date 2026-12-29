@@ -4,9 +4,9 @@ A rules engine that turns a customer's testing request into cutting and machinin
 
 ![The instruction screen: the specimen in 3D inside a steel tube, its dimensions, the steps and their sources](images/captures/4-instructions.jpeg)
 
-**[Explore the decision paths](https://wealthfinpilot.github.io/Laboratory-Instructions-Management-System/diagrams/en/2-constellation.html)** ·
-**[See the application, screen by screen](docs/screens.md)** ·
-**[Read a workshop report](exemples/Report-temoin-En.pdf)** · [Version française](LISEZMOI.md)
+**[Try the application](https://lab-operation-app.sebastienoger.ca/?langue=en)** ·
+**[Project page](https://sebastienoger.ca/projets/lims/)** ·
+**[Explore the decision paths](https://wealthfinpilot.github.io/Laboratory-Instructions-Management-System/diagrams/en/2-constellation.html)** · [Version française](LISEZMOI.md)
 
 **17,120 decision paths** · **1,812 test cases** · **16 rule families**
 

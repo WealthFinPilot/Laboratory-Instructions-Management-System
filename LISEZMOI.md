@@ -4,9 +4,9 @@ Un moteur de règles qui transforme la demande d'un client en instructions de d�
 
 ![L'écran des instructions : l'éprouvette en 3D dans un tube d'acier, ses cotes, les étapes et leurs sources](images/captures/4-instructions.jpeg)
 
-**[Explorer les chemins de décision](https://wealthfinpilot.github.io/Laboratory-Instructions-Management-System/diagrams/2-constellation.html)** ·
-**[Voir l'application, écran par écran](docs/ecrans.md)** ·
-**[Lire un rapport d'atelier](exemples/Report-temoin-En.pdf)** · [English version](README.md)
+**[Essayer l'application](https://lab-operation-app.sebastienoger.ca/?langue=fr)** ·
+**[Page du projet](https://sebastienoger.ca/projets/lims/)** ·
+**[Explorer les chemins de décision](https://wealthfinpilot.github.io/Laboratory-Instructions-Management-System/diagrams/2-constellation.html)** · [English version](README.md)
 
 **17 120 chemins de décision** · **1 812 cas de test** · **16 familles de règles**
 
